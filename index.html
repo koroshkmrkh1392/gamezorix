@@ -2,44 +2,199 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GAMEZORIX | دنیای گیم</title>
-  <style>
-    *{box-sizing:border-box}
-    body{margin:0;background:#080b18;color:white;font-family:tahoma,sans-serif}
-    header{padding:25px 8%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #252b49}
-    .logo{font-size:27px;font-weight:bold;color:#a855f7}
-    nav a{color:white;text-decoration:none;margin:0 10px}
-    .hero{text-align:center;padding:100px 20px;background:linear-gradient(120deg,#111b48,#35105c)}
-    .hero h1{font-size:48px}
-    .hero p{color:#cbd5e1;font-size:18px}
-    .btn{display:inline-block;background:#9333ea;color:white;padding:14px 25px;border-radius:10px;text-decoration:none}
-    main{max-width:1100px;margin:40px auto;padding:20px}
-    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-    article{background:#151b30;padding:25px;border:1px solid #30385c;border-radius:15px}
-    article h3{color:#c084fc}
-    footer{text-align:center;padding:30px;color:#94a3b8}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAMEZORIX | اخبار دنیای گیم</title>
+<meta name="description" content="جدیدترین اخبار بازی‌های کامپیوتری، پلی‌استیشن و ایکس‌باکس در GAMEZORIX">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080b16;color:#f8fafc;font-family:Tahoma,Arial,sans-serif}
+a{text-decoration:none;color:inherit}
+header{background:#0d1222;border-bottom:1px solid #252b48;position:sticky;top:0;z-index:5}
+.nav{max-width:1200px;margin:auto;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.logo{font-size:27px;font-weight:900;letter-spacing:1px;color:#fff}
+.logo span{color:#a855f7}
+nav{display:flex;gap:22px;flex-wrap:wrap;color:#cbd5e1;font-size:14px}
+nav a:hover{color:#c084fc}
+.hero{max-width:1200px;margin:35px auto 25px;padding:65px 30px;border:1px solid #5540a0;border-radius:22px;background:radial-gradient(circle at 15% 30%,#443078,transparent 35%),linear-gradient(120deg,#101d43,#180d32 70%,#071b32);text-align:center}
+.tag{display:inline-block;background:#8b5cf6;color:white;border-radius:30px;padding:8px 15px;font-size:12px}
+.hero h1{font-size:clamp(32px,5vw,55px);margin:22px 0 12px}
+.hero p{color:#cbd5e1;line-height:2}
+.btn{display:inline-block;background:linear-gradient(90deg,#7c3aed,#2563eb);padding:13px 25px;border-radius:10px;font-weight:bold;margin-top:12px}
+.container{max-width:1200px;margin:35px auto;padding:0 22px}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.section-title h2{font-size:23px}
+.section-title span{color:#a78bfa;font-size:13px}
+.feature{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;margin-bottom:40px}
+.feature-image{min-height:290px;border-radius:18px;background:linear-gradient(135deg,#312e81,#7e22ce,#111827);display:grid;place-items:center;font-size:85px;border:1px solid #5540a0}
+.feature-text{background:#11182b;border:1px solid #293252;border-radius:18px;padding:25px;display:flex;flex-direction:column;justify-content:center}
+.feature-text h2{font-size:25px;line-height:1.8}
+.feature-text p,.card p{color:#aebbd2;line-height:2;font-size:14px}
+.meta{color:#a78bfa;font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#11182b;border:1px solid #293252;border-radius:17px;overflow:hidden;transition:.25s}
+.card:hover{transform:translateY(-5px);border-color:#9b5cff;box-shadow:0 12px 35px #6d28d933}
+.cover{height:170px;display:grid;place-items:center;font-size:65px}
+.purple{background:linear-gradient(135deg,#4c1d95,#172554)}
+.blue{background:linear-gradient(135deg,#075985,#172554)}
+.red{background:linear-gradient(135deg,#7f1d1d,#312e81)}
+.green{background:linear-gradient(135deg,#065f46,#172554)}
+.card-body{padding:19px}
+.card h3{font-size:17px;line-height:1.8}
+.read{color:#c084fc;font-size:13px;font-weight:bold}
+.categories{display:flex;flex-wrap:wrap;gap:12px;margin:25px 0 45px}
+.categories a{background:#151d32;border:1px solid #303957;padding:12px 18px;border-radius:12px;font-size:13px}
+.categories a:hover{background:#542b91}
+footer{margin-top:60px;background:#0d1222;border-top:1px solid #293252;padding:35px 20px;text-align:center;color:#94a3b8;line-height:2}
+footer strong{color:#c084fc}
+@media(max-width:800px){.feature{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.cards{grid-template-columns:1fr}.hero{margin:20px 12px;padding:45px 18px}.nav{justify-content:center}nav{justify-content:center}}
+</style>
 </head>
 <body>
-  <header>
-    <div class="logo">GAMEZORIX</div>
-    <nav><a href="#">خانه</a><a href="#news">اخبار</a><a href="#about">درباره ما</a></nav>
-  </header>
-  <section class="hero">
-    <h1>دنیای گیم، در یک قدمی تو!</h1>
-    <p>جدیدترین اخبار، بازی‌ها و اتفاقات دنیای گیمینگ</p>
-    <a class="btn" href="#news">مشاهده اخبار</a>
-  </section>
-  <main id="news">
-    <h2>🎮 آخرین اخبار گیمینگ</h2>
-    <div class="cards">
-      <article><h3>به GAMEZORIX خوش آمدید!</h3><p>به‌زودی جدیدترین اخبار بازی‌های جهان را اینجا بخوانید.</p></article>
-      <article><h3>دنیای بازی‌ها</h3><p>اخبار پلی‌استیشن، ایکس‌باکس و کامپیوتر.</p></article>
-      <article><h3>اخبار تکنولوژی</h3><p>تازه‌ترین اتفاقات دنیای گیمینگ.</p></article>
-    </div>
-  </main>
-  <footer id="about">GAMEZORIX © 2026</footer>
+
+<header>
+<div class="nav">
+<a href="#" class="logo">GAME<span>ZORIX</span></a>
+<nav>
+<a href="#">خانه</a>
+<a href="#news">آخرین اخبار</a>
+<a href="#games">بازی‌ها</a>
+<a href="#categories">دسته‌بندی‌ها</a>
+</nav>
+</div>
+</header>
+
+<section class="hero">
+<span class="tag">🎮 دنیای گیمینگ اینجاست</span>
+<h1>به دنیای <span style="color:#c084fc">GAMEZORIX</span> خوش آمدی!</h1>
+<p>جدیدترین اخبار، معرفی بازی‌ها و اتفاقات هیجان‌انگیز دنیای گیم<br>همه‌چیز برای گیمرها، در یک جا.</p>
+<a class="btn" href="#news">بزن بریم سراغ اخبار</a>
+</section>
+
+<main class="container">
+
+<div class="section-title">
+<h2>🔥 خبر ویژه</h2>
+<span>منتخب GAMEZORIX</span>
+</div>
+
+<section class="feature">
+<div class="feature-image">🗡️</div>
+<div class="feature-text">
+<span class="meta">HOLLOW KNIGHT: SILKSONG | خبر ویژه</span>
+<h2>ماجراجویی جدید در راه است؛ بسته Sea of Sorrow نزدیک می‌شود!</h2>
+<p>طبق اعلام سازندگان، بسته الحاقی Sea of Sorrow برای بازی محبوب Hollow Knight: Silksong در تاریخ ۱۱ دسامبر ۲۰۲۶ منتشر می‌شود و محتوای تازه‌ای به دنیای بازی اضافه می‌کند.</p>
+<a class="read" href="https://www.gameforceasia.com/news" target="_blank">منبع خبر و جزئیات بیشتر ←</a>
+</div>
+</section>
+
+<section id="news">
+<div class="section-title">
+<h2>📰 آخرین اخبار گیمینگ</h2>
+<span>تازه‌ترین اتفاقات دنیای بازی</span>
+</div>
+
+<div class="cards">
+
+<article class="card">
+<div class="cover green">🐭</div>
+<div class="card-body">
+<span class="meta">۱ دسامبر ۲۰۲۶ | ماجراجویی</span>
+<h3>Hela؛ ماجراجویی تازه از راه رسید!</h3>
+<p>بازی Hela در تاریخ ۱ دسامبر برای PC، پلی‌استیشن ۵، ایکس‌باکس و نینتندو سوییچ ۲ عرضه می‌شود. یک ماجراجویی تازه برای طرفداران این سبک!</p>
+<a class="read" href="https://ordentotal.com/en/games/releases/december-2026" target="_blank">جزئیات و تاریخ عرضه ←</a>
+</div>
+</article>
+
+<article class="card">
+<div class="cover purple">🌈</div>
+<div class="card-body">
+<span class="meta">۳ دسامبر ۲۰۲۶ | پلتفرمر</span>
+<h3>بازگشت Rayman با نسخه Retold</h3>
+<p>Rayman Legends Retold قرار است با نسخه‌ای تازه برای پلتفرم‌های جدید منتشر شود. طرفداران این مجموعه باید منتظر بازگشت دنیای رنگارنگ Rayman باشند.</p>
+<a class="read" href="https://www.gamesradar.com/games/top-games-releasing-december-2026/" target="_blank">جزئیات بیشتر ←</a>
+</div>
+</article>
+
+<article class="card">
+<div class="cover red">⚔️</div>
+<div class="card-body">
+<span class="meta">۳ دسامبر ۲۰۲۶ | استراتژی</span>
+<h3>Dawn of War IV؛ نبردهای بزرگ در راه‌اند</h3>
+<p>نسخه جدید مجموعه Warhammer 40,000: Dawn of War برای کامپیوتر منتشر می‌شود و چهار جناح مختلف را وارد نبردهای استراتژیک می‌کند.</p>
+<a class="read" href="https://www.gamesradar.com/games/top-games-releasing-december-2026/" target="_blank">جزئیات بیشتر ←</a>
+</div>
+</article>
+
+<article class="card">
+<div class="cover blue">🚀</div>
+<div class="card-body">
+<span class="meta">۱۱ دسامبر ۲۰۲۶ | RPG</span>
+<h3>Path of Exile 2 به نسخه کامل نزدیک می‌شود</h3>
+<p>نسخه 1.0 بازی Path of Exile 2 برای دسامبر برنامه‌ریزی شده است؛ اتفاقی مهم برای طرفداران بازی‌های نقش‌آفرینی اکشن.</p>
+<a class="read" href="https://esportsdock.com/game-releases-december-2026/" target="_blank">جزئیات بیشتر ←</a>
+</div>
+</article>
+
+<article class="card">
+<div class="cover purple">🤖</div>
+<div class="card-body">
+<span class="meta">۲۹ نوامبر ۲۰۲۶ | تکنولوژی</span>
+<h3>هوش مصنوعی در ساخت بازی‌ها؛ نظر سازندگان Nioh</h3>
+<p>تیم سازنده Nioh از استفاده هوش مصنوعی برای کمک به آزمایش و بررسی بازی‌ها صحبت کرده، اما طراحی خلاقانه بازی را همچنان کار انسان‌ها می‌داند.</p>
+<a class="read" href="https://www.gameforceasia.com/news" target="_blank">منبع خبر ←</a>
+</div>
+</article>
+
+<article class="card">
+<div class="cover green">🌌</div>
+<div class="card-body">
+<span class="meta">۹ دسامبر ۲۰۲۶ | آنلاین</span>
+<h3>گسترش بزرگ Warframe در راه است</h3>
+<p>آپدیت Tau برای Warframe قرار است یک منظومه جدید و محتوای تازه به این بازی اضافه کند. این آپدیت برای طرفداران بازی رایگان خواهد بود.</p>
+<a class="read" href="https://www.gameforceasia.com/news" target="_blank">منبع خبر ←</a>
+</div>
+</article>
+
+</div>
+</section>
+
+<section id="games" style="margin-top:50px">
+<div class="section-title">
+<h2>🎮 دنیای بازی‌ها</h2>
+<span>بازی‌های محبوب</span>
+</div>
+<div class="categories">
+<a href="#news">Grand Theft Auto</a>
+<a href="#news">Red Dead Redemption</a>
+<a href="#news">Minecraft</a>
+<a href="#news">Call of Duty</a>
+<a href="#news">EA Sports FC</a>
+<a href="#news">Fortnite</a>
+</div>
+</section>
+
+<section id="categories">
+<div class="section-title"><h2>📂 دسته‌بندی اخبار</h2></div>
+<div class="categories">
+<a href="#news">اکشن و ماجراجویی</a>
+<a href="#news">استراتژی</a>
+<a href="#news">ورزشی</a>
+<a href="#news">RPG</a>
+<a href="#news">مسابقه‌ای</a>
+<a href="#news">تکنولوژی و گیمینگ</a>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="logo">GAME<span>ZORIX</span></div>
+<p>مرجع اخبار و اتفاقات دنیای بازی‌های ویدیویی</p>
+<strong>PLAY • GAME • WIN</strong>
+<p>تمامی حقوق محفوظ است © 2026</p>
+</footer>
+
 </body>
 </html>
