@@ -3,321 +3,926 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GAMEZORIX | رسانه دنیای گیم</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b15">
+<title>GAMEZORIX | رسانه تخصصی دنیای گیم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
+:root{
+ --bg:#080b15;--panel:#11182a;--panel2:#19233b;
+ --line:#293653;--text:#f7f8ff;--muted:#a5b1c8;
+ --accent:#a855f7;--cyan:#22d3ee;
+ --shadow:0 15px 45px #0005;
+}
 *{box-sizing:border-box}
-:root{--bg:#080b15;--panel:#11182a;--line:#27334e;--purple:#a855f7;--blue:#397cff;--cyan:#22d3ee;--muted:#a1aec4}
-body{margin:0;background:var(--bg);color:#f8fafc;font-family:Vazirmatn,Tahoma,sans-serif}
-a{text-decoration:none;color:inherit}
-button,input{font:inherit}
-.top{background:#070a12;border-bottom:1px solid var(--line);padding:8px 5%;font-size:12px;color:#aab8d0}
-.header{position:sticky;top:0;z-index:10;background:#0b1020ee;backdrop-filter:blur(15px);border-bottom:1px solid var(--line)}
-.nav{max-width:1300px;margin:auto;padding:15px 22px;display:flex;align-items:center;gap:25px;flex-wrap:wrap}
-.logo{font-size:28px;font-weight:900;white-space:nowrap;letter-spacing:-1px}
-.logo span{background:linear-gradient(90deg,#22d3ee,#a855f7);color:transparent;background-clip:text}
-.links{display:flex;gap:22px;flex:1;font-size:14px;color:#cbd5e1}
-.links a:hover{color:#c084fc}
-.search{background:#151d30;border:1px solid #303b58;border-radius:10px;padding:10px 13px;color:white;width:190px;outline:none}
-.container{max-width:1300px;margin:auto;padding:25px 22px}
-.hero{height:400px;border:1px solid #5441a0;border-radius:20px;overflow:hidden;position:relative;background:#141a2d}
-.hero img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:.7}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080b15 0%,#080b1580 48%,transparent 100%)}
-.hero-content{position:absolute;z-index:1;bottom:28px;right:35px;max-width:700px}
-.pill{display:inline-block;background:#7c3aed;padding:6px 13px;border-radius:30px;font-size:12px}
-.hero h1{font-size:clamp(27px,4vw,43px);line-height:1.55;margin:13px 0}
-.hero p{color:#d4d9e8;line-height:2}
-.btn{display:inline-block;background:linear-gradient(90deg,#7c3aed,#2563eb);padding:11px 20px;border-radius:9px;font-weight:700;font-size:13px;border:0;color:white;cursor:pointer}
-.section{margin-top:38px}
-.head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
-.head h2{font-size:21px;margin:0}
-.head span{font-size:12px;color:var(--cyan)}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:22px}
-.news-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden;transition:.25s}
-.card:hover{transform:translateY(-5px);border-color:#8551cf;box-shadow:0 12px 35px #7c3aed20}
-.card img{width:100%;height:195px;object-fit:cover;display:block;background:#1a2340}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Vazirmatn,Tahoma,sans-serif;
+ transition:background .2s,color .2s;
+}
+body.light{
+ --bg:#f1f4fa;--panel:#fff;--panel2:#e8edf7;
+ --line:#d5deed;--text:#172033;--muted:#65718a;
+ --shadow:0 12px 35px #26334b18;
+}
+body.compact .news-grid{gap:10px}
+body.compact .card-body{padding:11px}
+body.no-animation *{transition:none!important;animation:none!important}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+button{cursor:pointer}
+img{max-width:100%}
+
+.top{
+ background:#050812;color:#aab8d0;
+ padding:8px 5%;font-size:12px;
+ display:flex;justify-content:space-between;
+ border-bottom:1px solid #202b42;
+}
+.top b{color:var(--cyan)}
+.header{
+ position:sticky;top:0;z-index:30;
+ background:color-mix(in srgb,var(--bg) 94%,transparent);
+ backdrop-filter:blur(16px);
+ border-bottom:1px solid var(--line);
+}
+.nav{
+ max-width:1400px;margin:auto;padding:13px 22px;
+ display:flex;align-items:center;gap:22px;
+}
+.logo{font-size:27px;font-weight:900;white-space:nowrap}
+.logo span{
+ background:linear-gradient(90deg,#22d3ee,#a855f7);
+ color:transparent;background-clip:text;
+}
+.links{display:flex;gap:19px;flex:1;font-size:13px;color:var(--muted)}
+.links a:hover,.links a.active{color:var(--cyan)}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.search{
+ width:205px;background:var(--panel);
+ border:1px solid var(--line);border-radius:10px;
+ padding:10px 12px;color:var(--text);outline:none;
+}
+.search:focus{border-color:var(--accent)}
+.icon-btn,.soft-btn{
+ border:1px solid var(--line);background:var(--panel);
+ color:var(--text);border-radius:10px;padding:9px 12px;
+}
+.menu-btn{display:none}
+.container{max-width:1400px;margin:auto;padding:23px 22px}
+.ticker{
+ display:flex;gap:12px;align-items:center;
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:11px;padding:10px 14px;
+ font-size:12px;margin-bottom:20px;overflow:hidden;
+}
+.ticker b{color:var(--cyan);white-space:nowrap}
+.ticker span{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.hero{
+ height:420px;position:relative;overflow:hidden;
+ border-radius:21px;border:1px solid #493a79;
+ background:
+ linear-gradient(90deg,#090b18aa,#090b1820),
+ url("assets/images/hero.webp") center/cover no-repeat,
+ linear-gradient(135deg,#10264a,#39205d);
+ box-shadow:var(--shadow);
+}
+.hero:after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(0deg,#070a14 0%,#070a1460 45%,transparent);
+}
+.hero-content{
+ position:absolute;z-index:2;right:35px;bottom:30px;
+ max-width:750px;
+}
+.pill{
+ display:inline-block;background:#7c3aed;
+ padding:6px 13px;border-radius:30px;font-size:12px;
+}
+.hero h1{font-size:clamp(28px,4vw,47px);line-height:1.55;margin:13px 0}
+.hero p{color:#e0e7f5;line-height:2}
+.btn{
+ display:inline-block;background:linear-gradient(90deg,#7c3aed,#2563eb);
+ padding:11px 19px;border-radius:10px;color:white;
+ font-size:13px;font-weight:800;border:0;
+}
+.section{margin-top:37px}
+.section-head{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:12px;margin-bottom:17px;flex-wrap:wrap;
+}
+.section-head h2{font-size:21px;margin:0}
+.section-head small{color:var(--cyan)}
+.layout{
+ display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:21px;
+}
+.news-grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:17px;
+}
+.card{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:16px;overflow:hidden;min-width:0;
+ transition:.2s;
+}
+.card:hover{
+ transform:translateY(-4px);border-color:var(--accent);
+ box-shadow:var(--shadow);
+}
+.media{
+ height:205px;position:relative;overflow:hidden;
+ background:linear-gradient(135deg,#172746,#38215b);
+}
+.media img{
+ width:100%;height:100%;object-fit:cover;display:block;
+ transition:transform .3s;
+}
+.card:hover .media img{transform:scale(1.04)}
+.fallback{
+ display:none;position:absolute;inset:0;
+ align-items:center;justify-content:center;text-align:center;
+ padding:20px;
+ background:
+ radial-gradient(circle at 75% 20%,#2563eb88,transparent 35%),
+ linear-gradient(135deg,#111a31,#39205d 65%,#0b1325);
+}
+.fallback strong{font-size:23px;position:relative}
+.fallback small{display:block;color:#a5eaff;margin-top:8px;font-size:11px}
 .card-body{padding:16px}
-.meta{color:#a78bfa;font-size:11px}
-.card h3{font-size:16px;line-height:1.8;margin:8px 0}
+.meta{color:#b69bff;font-size:11px}
+.card h3{font-size:16px;line-height:1.9;margin:8px 0}
 .card p{color:var(--muted);font-size:13px;line-height:2;margin:0 0 13px}
-.read{color:#67d8ff;font-size:12px;font-weight:800;display:inline-block}
-.read:hover{color:#c084fc}
-.sidebox{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px;margin-bottom:18px}
+.card-actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.read{color:#67d8ff;font-size:12px;font-weight:800}
+.save{
+ background:transparent;color:var(--muted);
+ border:1px solid var(--line);border-radius:8px;
+ padding:6px 9px;font-size:12px;
+}
+.save.active{color:#fbbf24;border-color:#f59e0b}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:15px}
+.toolbar select,.setting select{
+ background:var(--panel);border:1px solid var(--line);
+ color:var(--text);border-radius:9px;padding:9px 11px;
+}
+.count{font-size:12px;color:var(--muted);margin-right:auto}
+.sidebox{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:15px;padding:17px;margin-bottom:17px;
+}
 .sidebox h3{font-size:16px;margin:0 0 13px}
-.side-link{display:block;border-bottom:1px solid #26314a;padding:11px 0;font-size:13px;color:#d4dbea;line-height:1.8}
+.side-link{
+ display:block;border-bottom:1px solid var(--line);
+ padding:10px 0;font-size:12px;line-height:1.8;
+}
 .side-link:last-child{border:0}
-.side-link:hover{color:#c084fc}
-.categories{display:flex;flex-wrap:wrap;gap:9px}
-.categories a{background:#141c30;border:1px solid #303b58;border-radius:9px;padding:9px 13px;font-size:12px}
-.categories a:hover{border-color:var(--purple);color:#d8b4fe}
+.side-link:hover{color:var(--cyan)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+ background:var(--panel2);border:1px solid var(--line);
+ border-radius:9px;padding:8px 11px;
+ font-size:12px;color:var(--text);
+}
+.chip.active,.chip:hover{border-color:var(--accent);color:var(--accent)}
 .games{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.game{border-radius:13px;overflow:hidden;position:relative;height:145px;border:1px solid var(--line)}
-.game img{width:100%;height:100%;object-fit:cover;transition:.3s}
-.game:hover img{transform:scale(1.08)}
-.game strong{position:absolute;bottom:0;right:0;left:0;padding:25px 12px 12px;background:linear-gradient(transparent,#050711);font-size:14px}
-.article-page{max-width:950px;margin:25px auto}
-.article-cover{width:100%;height:430px;object-fit:cover;border-radius:18px;border:1px solid var(--line)}
-.article-body{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:30px;margin-top:20px}
-.article-body h1{font-size:clamp(25px,4vw,38px);line-height:1.7}
-.article-body p{font-size:16px;line-height:2.5;color:#d1d9e8}
-.article-body h2{color:#c084fc;margin-top:28px}
-.article-info{color:#a78bfa;font-size:13px}
-.back{display:inline-block;color:#67d8ff;margin:8px 0 20px;font-size:14px}
-.related{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:15px}
-.related a{background:#1b2540;border-radius:10px;padding:14px;font-size:13px;line-height:1.8}
+.game{
+ height:165px;border-radius:14px;overflow:hidden;
+ position:relative;border:1px solid var(--line);
+ background:linear-gradient(135deg,#17223b,#45245e);
+}
+.game img{width:100%;height:100%;object-fit:cover}
+.game strong{
+ position:absolute;bottom:0;right:0;left:0;
+ padding:30px 12px 12px;
+ background:linear-gradient(transparent,#050711);
+}
+.article-page{max-width:1000px;margin:20px auto}
+.article-cover{
+ height:420px;width:100%;position:relative;
+ border-radius:17px;overflow:hidden;
+ background:linear-gradient(135deg,#172746,#38215b);
+}
+.article-cover img{width:100%;height:100%;object-fit:cover}
+.article-body{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:17px;padding:28px;margin-top:17px;
+}
+.article-body h1{font-size:clamp(25px,4vw,37px);line-height:1.7}
+.article-body h2{color:var(--accent);margin-top:27px}
+.article-body p{font-size:15px;line-height:2.5;color:var(--muted)}
+.article-info{font-size:12px;color:#b69bff}
+.related{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.related a{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:10px;padding:14px;font-size:12px;line-height:1.8;
+}
+.back{display:inline-block;color:var(--cyan);margin:8px 0 17px}
+.empty{
+ grid-column:1/-1;text-align:center;padding:40px 15px;
+ color:var(--muted);background:var(--panel);
+ border:1px dashed var(--line);border-radius:14px;
+}
+.pagination{display:flex;justify-content:center;gap:7px;margin-top:20px;flex-wrap:wrap}
+.page-btn{
+ background:var(--panel);border:1px solid var(--line);
+ color:var(--text);border-radius:8px;padding:8px 12px;
+}
+.page-btn.active{background:var(--accent);color:white}
+.settings{
+ position:fixed;z-index:60;left:16px;top:85px;
+ width:min(350px,calc(100vw - 32px));max-height:82vh;
+ overflow:auto;background:var(--panel);border:1px solid var(--line);
+ box-shadow:var(--shadow);border-radius:16px;padding:17px;display:none;
+}
+.settings.open{display:block}
+.setting{padding:11px 0;border-bottom:1px solid var(--line)}
+.setting label{display:block;font-size:12px;color:var(--muted);margin-bottom:7px}
+.setting select{width:100%}
+.setting:last-child{border:0}
+.backdrop{position:fixed;inset:0;background:#0009;z-index:55;display:none}
+.backdrop.show{display:block}
+.toast{
+ position:fixed;bottom:18px;left:18px;z-index:90;
+ background:#17243c;color:white;border:1px solid #53688f;
+ border-radius:10px;padding:11px 15px;opacity:0;
+ transform:translateY(10px);transition:.2s;pointer-events:none;
+}
+.toast.show{opacity:1;transform:none}
+.progress{
+ position:fixed;top:0;right:0;height:3px;
+ background:linear-gradient(90deg,var(--cyan),var(--accent));
+ z-index:100;width:0;
+}
+footer{
+ border-top:1px solid var(--line);background:var(--panel);
+ margin-top:50px;padding:35px 20px;text-align:center;
+ color:var(--muted);font-size:13px;line-height:2.2;
+}
+.footer-links{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
 .hidden{display:none!important}
-footer{border-top:1px solid var(--line);background:#090d18;margin-top:55px;padding:35px 20px;text-align:center;color:#8f9bb2;font-size:13px;line-height:2.2}
-footer .logo{margin-bottom:10px}
-@media(max-width:850px){.layout{grid-template-columns:1fr}.games{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.nav{justify-content:center}.links{order:3;justify-content:center;width:100%;gap:13px;font-size:12px}.search{width:100%}.hero{height:350px}.hero-content{right:18px;left:18px;bottom:18px}.news-grid{grid-template-columns:1fr}.card img{height:190px}.article-cover{height:240px}.article-body{padding:18px}.article-body p{font-size:14px}.related{grid-template-columns:1fr}}
+
+@media(max-width:950px){
+ .layout{grid-template-columns:1fr}
+ .games{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+ .nav{padding:12px 14px;flex-wrap:wrap;gap:10px}
+ .menu-btn{display:inline-block}
+ .links{display:none;order:5;width:100%;flex-direction:column;gap:0}
+ .links.show{display:flex}
+ .links a{padding:10px;border-top:1px solid var(--line)}
+ .nav-actions{flex:1;justify-content:flex-end}
+ .search{width:min(190px,55vw)}
+ .container{padding:17px 13px}
+ .hero{height:360px;background-position:58% center}
+ .hero-content{right:18px;left:18px;bottom:18px}
+ .news-grid{grid-template-columns:1fr}
+ .media{height:205px}
+ .article-cover{height:250px}
+ .article-body{padding:18px}
+ .article-body p{font-size:14px}
+ .related{grid-template-columns:1fr}
+ .games{grid-template-columns:repeat(2,1fr)}
+ .game{height:135px}
+ .count{width:100%;margin:0}
+ .settings{top:12px;left:12px}
+}
 </style>
 </head>
+
 <body>
-<div class="top">🎮 رسانه خبری GAMEZORIX | آخرین اتفاقات دنیای بازی</div>
-<header class="header">
-<div class="nav">
-<a class="logo" href="#home">GAME<span>ZORIX</span></a>
-<nav class="links">
-<a href="#home">خانه</a><a href="#news">اخبار</a><a href="#games">بازی‌ها</a><a href="#categories">دسته‌بندی‌ها</a>
-</nav>
-<input id="search" class="search" placeholder="🔎 جستجو در اخبار...">
+<div class="progress" id="progress"></div>
+
+<div class="top">
+ <span>🎮 رسانه تخصصی <b>GAMEZORIX</b></span>
+ <span>اخبار | بررسی | راهنما | بازی‌ها</span>
 </div>
+
+<header class="header">
+ <div class="nav">
+  <a class="logo" href="#home">GAME<span>ZORIX</span></a>
+  <nav class="links" id="navLinks">
+   <a href="#home">خانه</a>
+   <a href="#news">اخبار</a>
+   <a href="#games">بازی‌ها</a>
+   <a href="#categories">دسته‌بندی‌ها</a>
+   <a href="#saved">ذخیره‌شده‌ها</a>
+  </nav>
+  <div class="nav-actions">
+   <input id="search" class="search" placeholder="🔎 جستجو...">
+   <button class="icon-btn menu-btn" id="menuBtn">☰</button>
+   <button class="icon-btn" id="settingsToggle">⚙️ تنظیمات</button>
+  </div>
+ </div>
 </header>
 
-<main class="container" id="homePage">
-<section class="hero">
-<img src="https://gtaintel.com/cdn-cgi/image/width%3D1920%2Cquality%3D75%2Cformat%3Dauto%2Conerror%3Dredirect/images/articles/gta-6-soundtrack-artists-tease-travis-scott-keith-richards.png" alt="GTA VI">
-<div class="hero-content">
-<span class="pill">🔥 پرونده ویژه GAMEZORIX</span>
-<h1>GTA VI منتشر شد؛ به وایس سیتی خوش آمدید!</h1>
-<p>بازی جدید راک‌استار پس از سال‌ها انتظار منتشر شده؛ با آخرین اخبار، تصاویر و جزئیات دنیای لوسیا و جیسون همراه باشید.</p>
-<a class="btn" href="#news/gta-vi-launch">خواندن گزارش ویژه ←</a>
-</div>
-</section>
+<aside class="settings" id="settingsPanel">
+ <div class="section-head">
+  <h3>⚙️ تنظیمات سایت</h3>
+  <button class="icon-btn" id="closeSettings">✕</button>
+ </div>
 
-<section class="section" id="news">
-<div class="head"><h2>📰 تازه‌ترین اخبار گیمینگ</h2><span>۱۲ خبر منتخب | دسامبر ۲۰۲۶</span></div>
-<div class="layout">
-<div class="news-grid" id="newsGrid"></div>
-<aside>
-<div class="sidebox"><h3>🔥 پربازدیدترین‌ها</h3><div id="popular"></div></div>
-<div class="sidebox" id="categories"><h3>🎯 دسته‌بندی اخبار</h3>
-<div class="categories">
-<a href="#news">همه اخبار</a><a href="#news">اکشن</a><a href="#news">آنلاین</a><a href="#news">ورزشی</a><a href="#news">ماجراجویی</a><a href="#news">استراتژی</a><a href="#news">آپدیت‌ها</a><a href="#news">پلی‌استیشن</a><a href="#news">ایکس‌باکس</a><a href="#news">کامپیوتر</a>
-</div></div>
-<div class="sidebox"><h3>🎮 درباره GAMEZORIX</h3><p style="font-size:13px;line-height:2;color:#a1aec4">اینجا خانه گیمرهاست؛ جدیدترین خبرها، آپدیت‌ها و اتفاقات دنیای بازی را دنبال کن.</p></div>
+ <div class="setting">
+  <label>پوسته سایت</label>
+  <select id="themeSelect">
+   <option value="dark">تاریک</option>
+   <option value="light">روشن</option>
+  </select>
+ </div>
+
+ <div class="setting">
+  <label>رنگ اصلی سایت</label>
+  <select id="accentSelect">
+   <option value="#a855f7">بنفش نئونی</option>
+   <option value="#2563eb">آبی</option>
+   <option value="#0891b2">فیروزه‌ای</option>
+   <option value="#db2777">صورتی</option>
+   <option value="#16a34a">سبز</option>
+   <option value="#ea580c">نارنجی</option>
+  </select>
+ </div>
+
+ <div class="setting">
+  <label>اندازه نوشته‌ها</label>
+  <select id="fontSelect">
+   <option value="14">کوچک</option>
+   <option value="15">معمولی</option>
+   <option value="17">بزرگ</option>
+   <option value="19">خیلی بزرگ</option>
+  </select>
+ </div>
+
+ <div class="setting">
+  <label>تعداد ستون اخبار</label>
+  <select id="columnsSelect">
+   <option value="2">دو ستون</option>
+   <option value="3">سه ستون</option>
+  </select>
+ </div>
+
+ <div class="setting">
+  <label>فاصله کارت‌ها</label>
+  <select id="densitySelect">
+   <option value="normal">معمولی</option>
+   <option value="compact">فشرده</option>
+  </select>
+ </div>
+
+ <div class="setting">
+  <label>نمایش تصاویر</label>
+  <select id="imagesSelect">
+   <option value="yes">نمایش تصاویر</option>
+   <option value="no">مخفی کردن تصاویر</option>
+  </select>
+ </div>
+
+ <div class="setting">
+  <label>انیمیشن‌ها</label>
+  <select id="animationSelect">
+   <option value="yes">فعال</option>
+   <option value="no">غیرفعال</option>
+  </select>
+ </div>
+
+ <div class="setting">
+  <label>تعداد مطالب در هر صفحه</label>
+  <select id="pageSizeSelect">
+   <option value="6">۶ مطلب</option>
+   <option value="9">۹ مطلب</option>
+   <option value="12">۱۲ مطلب</option>
+   <option value="18">۱۸ مطلب</option>
+  </select>
+ </div>
+
+ <div class="setting">
+  <button class="soft-btn" id="resetSettings">بازگردانی تنظیمات اولیه</button>
+ </div>
+ <p style="font-size:11px;color:var(--muted);line-height:1.9">
+  تنظیمات و مطالب ذخیره‌شده در همین مرورگر باقی می‌مانند.
+ </p>
 </aside>
-</div>
-</section>
+<div class="backdrop" id="backdrop"></div>
 
-<section class="section" id="games">
-<div class="head"><h2>🎮 بازی‌های محبوب</h2><span>گالری بازی‌ها</span></div>
-<div class="games">
-<a class="game" href="#news/gta-vi-launch"><img src="https://gtaintel.com/cdn-cgi/image/width%3D1920%2Cquality%3D75%2Cformat%3Dauto%2Conerror%3Dredirect/images/articles/gta-6-soundtrack-artists-tease-travis-scott-keith-richards.png" alt="GTA VI"><strong>GTA VI</strong></a>
-<a class="game" href="#news/silksong-dlc"><img src="https://images.nintendolife.com/ceb2af7afc4e7/hollow-knight-silksong.large.jpg" alt="Silksong"><strong>Silksong</strong></a>
-<a class="game" href="#news/warframe-tau"><img src="https://www-static.warframe.com/media/images/tau/screenshot11.png" alt="Warframe"><strong>Warframe</strong></a>
-<a class="game" href="#news/arc-raiders"><img src="https://static.deltiasgaming.com/2025/11/Graphics-Arc-Raiders.jpg" alt="ARC Raiders"><strong>ARC Raiders</strong></a>
-</div>
-</section>
+<main class="container" id="homePage">
+
+ <div class="ticker">
+  <b>آخرین مطالب</b>
+  <span id="tickerText">به GAMEZORIX خوش آمدی.</span>
+ </div>
+
+ <section class="hero">
+  <div class="hero-content">
+   <span class="pill">⚡ دنیای گیم، یک قدم جلوتر</span>
+   <h1>هر اتفاقی در دنیای بازی‌ها، اینجاست.</h1>
+   <p>از اخبار بازی‌ها و آپدیت‌ها تا راهنما، بررسی و دنیای رقابت؛ همه را با GAMEZORIX دنبال کن.</p>
+   <a class="btn" href="#news">مشاهده آخرین مطالب ←</a>
+  </div>
+ </section>
+
+ <section class="section">
+  <div class="section-head">
+   <h2>✨ دنیای GAMEZORIX</h2>
+   <small>بیشتر از یک سایت خبری</small>
+  </div>
+  <div class="news-grid">
+   <div class="card card-body">
+    <h3>📰 اخبار بازی‌ها</h3>
+    <p>اتفاقات مهم، معرفی بازی‌ها و اطلاعیه‌های صنعت گیم.</p>
+   </div>
+   <div class="card card-body">
+    <h3>🎯 راهنما و آموزش</h3>
+    <p>ترفندها، آموزش‌ها و راهنمای انتخاب بازی و تجهیزات.</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="section" id="news">
+  <div class="section-head">
+   <h2>📰 اخبار و مطالب گیمینگ</h2>
+   <small id="resultCount">۴۵ مطلب</small>
+  </div>
+
+  <div class="layout">
+   <div>
+    <div class="toolbar">
+     <select id="sortSelect">
+      <option value="new">جدیدترین</option>
+      <option value="popular">پربازدیدترین</option>
+      <option value="old">قدیمی‌ترین</option>
+      <option value="az">عنوان الفبایی</option>
+     </select>
+
+     <select id="typeSelect">
+      <option value="all">همه مطالب</option>
+      <option value="news">اخبار</option>
+      <option value="guide">راهنما و تحلیل</option>
+     </select>
+
+     <button class="soft-btn" id="clearFilters">پاک‌کردن فیلترها</button>
+     <span class="count" id="countLabel"></span>
+    </div>
+
+    <div class="news-grid" id="newsGrid"></div>
+    <div class="pagination" id="pagination"></div>
+   </div>
+
+   <aside>
+    <div class="sidebox">
+     <h3>🔥 پربازدیدترین‌ها</h3>
+     <div id="popular"></div>
+    </div>
+
+    <div class="sidebox" id="categories">
+     <h3>🎯 دسته‌بندی‌ها</h3>
+     <div class="chips" id="categoryList"></div>
+    </div>
+
+    <div class="sidebox">
+     <h3>⭐ مطالب ذخیره‌شده</h3>
+     <p style="font-size:12px;color:var(--muted);line-height:2">
+      مطالب مورد علاقه‌ات را ذخیره کن و بعداً دوباره بخوان.
+     </p>
+     <a class="read" href="#saved">مشاهده ذخیره‌شده‌ها ←</a>
+    </div>
+   </aside>
+  </div>
+ </section>
+
+ <section class="section" id="games">
+  <div class="section-head">
+   <h2>🎮 بازی‌های محبوب</h2>
+   <small>گالری بازی‌ها</small>
+  </div>
+  <div class="games" id="gamesGrid"></div>
+ </section>
+
+ <section class="section" id="saved">
+  <div class="section-head">
+   <h2>⭐ مطالب ذخیره‌شده</h2>
+   <small>فهرست شخصی تو</small>
+  </div>
+  <div class="news-grid" id="savedGrid"></div>
+ </section>
 </main>
 
 <main class="container hidden" id="articlePage">
-<div class="article-page">
-<a class="back" href="#home">← بازگشت به صفحه اصلی</a>
-<div id="articleContent"></div>
-</div>
+ <div class="article-page">
+  <a class="back" href="#home">← بازگشت به صفحه اصلی</a>
+  <div id="articleContent"></div>
+ </div>
 </main>
 
 <footer>
-<div class="logo">GAME<span>ZORIX</span></div>
-<p>رسانه تخصصی اخبار و دنیای بازی‌های ویدیویی</p>
-<p>PLAY • GAME • WIN</p>
-<p>© 2026 GAMEZORIX - تمامی حقوق محفوظ است</p>
+ <div class="logo">GAME<span>ZORIX</span></div>
+ <p>رسانه تخصصی اخبار، بررسی و دنیای بازی‌های ویدیویی</p>
+ <div class="footer-links">
+  <a href="#home">خانه</a>
+  <a href="#news">اخبار</a>
+  <a href="#games">بازی‌ها</a>
+  <a href="#saved">ذخیره‌شده‌ها</a>
+ </div>
+ <p>© 2026 GAMEZORIX — PLAY • GAME • WIN</p>
 </footer>
 
+<div class="toast" id="toast"></div>
+
 <script>
-const articles=[
-{
-id:"gta-vi-launch",title:"GTA VI منتشر شد؛ آغاز ماجراجویی در وایس سیتی",date:"۱۹ نوامبر ۲۰۲۶",category:"اکشن | پلی‌استیشن و ایکس‌باکس",views:980,
-image:"https://gtaintel.com/cdn-cgi/image/width%3D1920%2Cquality%3D75%2Cformat%3Dauto%2Conerror%3Dredirect/images/articles/gta-6-soundtrack-artists-tease-travis-scott-keith-richards.png",
-summary:"بازی مورد انتظار Grand Theft Auto VI بالاخره برای کنسول‌های نسل جدید منتشر شده است.",
-body:[
-"پس از سال‌ها انتظار، Grand Theft Auto VI در تاریخ ۱۹ نوامبر ۲۰۲۶ برای PlayStation 5 و Xbox Series X|S منتشر شد. بازیکنان این بار وارد ایالت خیالی Leonida و شهر مشهور Vice City می‌شوند.",
-"داستان بازی روی دو شخصیت اصلی، جیسون و لوسیا، تمرکز دارد. رابطه این دو و ماجراهایی که در دنیای جرم و جنایت تجربه می‌کنند، بخش مهمی از روایت بازی را تشکیل می‌دهد.",
-"راک‌استار در معرفی رسمی بازی، روی محیط‌های متنوع، شخصیت‌ها و فضای زنده شهر تأکید کرده است. تصاویر رسمی بازی نیز جزئیات زیادی از مناطق مختلف Leonida را نشان می‌دهند.",
-"این بازی یکی از مهم‌ترین عرضه‌های صنعت بازی در سال ۲۰۲۶ محسوب می‌شود و طرفداران اکنون می‌توانند ماجراجویی جدید را تجربه کنند."
-]},
-{
-id:"silksong-dlc",title:"بسته الحاقی رایگان Sea of Sorrow برای Silksong معرفی شد",date:"۲۷ نوامبر ۲۰۲۶",category:"ماجراجویی | آپدیت",views:870,
-image:"https://images.nintendolife.com/ceb2af7afc4e7/hollow-knight-silksong.large.jpg",
-summary:"Team Cherry بسته الحاقی رایگان Sea of Sorrow را برای ۱۱ دسامبر اعلام کرده است.",
-body:[
-"طرفداران Hollow Knight: Silksong خبر خوبی دریافت کرده‌اند. بسته الحاقی Sea of Sorrow قرار است در تاریخ ۱۱ دسامبر ۲۰۲۶ به‌صورت رایگان منتشر شود.",
-"این بسته محتوای تازه‌ای را به ماجراجویی Hornet اضافه می‌کند و بازیکنان را به بخش جدیدی از دنیای بازی می‌برد.",
-"Team Cherry اعلام کرده این محتوا برای دارندگان بازی رایگان خواهد بود. جزئیات کامل همه بخش‌های جدید باید از اطلاعیه‌ها و نمایش‌های رسمی دنبال شود.",
-"برای طرفداران بازی‌های مترویدوانیا، این بسته یکی از اتفاقات مهم ماه دسامبر است."
-]},
-{
-id:"warframe-tau",title:"آپدیت بزرگ Warframe: Tau در ۹ دسامبر منتشر می‌شود",date:"۲۷ نوامبر ۲۰۲۶",category:"آنلاین | آپدیت",views:790,
-image:"https://www-static.warframe.com/media/images/tau/screenshot11.png",
-summary:"آپدیت Tau قرار است محتوای تازه‌ای را به دنیای Warframe اضافه کند.",
-body:[
-"استودیوی Digital Extremes تاریخ انتشار به‌روزرسانی Tau را برای ۹ دسامبر ۲۰۲۶ اعلام کرده است. این محتوا برای تمام پلتفرم‌های پشتیبانی‌شده در نظر گرفته شده است.",
-"Tau یکی از نام‌های مهم در جهان داستانی Warframe است و بازیکنان مدت‌هاست منتظر گسترش این بخش از جهان بازی هستند.",
-"این به‌روزرسانی بخشی از برنامه محتوایی بزرگ بازی در سال ۲۰۲۶ است. تصاویر رسمی منتشرشده، محیط‌های علمی‌تخیلی و دشمنان تازه را نشان می‌دهند.",
-"بازیکنان می‌توانند اطلاعیه‌های رسمی بازی را برای جزئیات بیشتر درباره زمان‌بندی و محتوای آپدیت دنبال کنند."
-]},
-{
-id:"arc-raiders",title:"حالت Ceasefire بازی ARC Raiders از ۸ دسامبر دائمی می‌شود",date:"۱ دسامبر ۲۰۲۶",category:"آنلاین | شوتر",views:760,
-image:"https://static.deltiasgaming.com/2025/11/Graphics-Arc-Raiders.jpg",
-summary:"حالت PvE بازی ARC Raiders قرار است از ۸ دسامبر به شکل دائمی در چرخش نقشه‌ها حضور داشته باشد.",
-body:[
-"بازی ARC Raiders در حال دریافت تغییرات تازه‌ای در تجربه آنلاین خود است. طبق گزارش منتشرشده، حالت Ceasefire از ۸ دسامبر به‌صورت دائمی در دسترس قرار می‌گیرد.",
-"این حالت فضای متفاوتی برای بازیکنانی فراهم می‌کند که ترجیح می‌دهند تجربه‌ای با تمرکز بیشتر بر تهدیدهای محیطی و کمتر بر درگیری مستقیم با دیگر بازیکنان داشته باشند.",
-"در این حالت، میزان غنیمت و سختی برخی دشمنان تغییر می‌کند و بازیکنان باید استراتژی متفاوتی برای زنده ماندن انتخاب کنند.",
-"این تغییر می‌تواند راه تازه‌ای برای تجربه ARC Raiders در کنار حالت‌های قبلی ایجاد کند."
-]},
-{
-id:"division-season",title:"فصل Spearfall بازی The Division 2 آغاز شد؛ کراس‌پلی هم اضافه شد",date:"۲۶ نوامبر ۲۰۲۶",category:"آنلاین | آپدیت",views:710,
-image:"https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=85",
-summary:"فصل جدید The Division 2 با محتوای تازه و قابلیت کراس‌پلی همراه شده است.",
-body:[
-"فصل Spearfall برای The Division 2 آغاز شده و محتوای تازه‌ای را در اختیار بازیکنان قرار می‌دهد.",
-"یکی از تغییرات مهم این فصل، اضافه شدن قابلیت کراس‌پلی است که می‌تواند تجربه بازی گروهی را برای کاربران پلتفرم‌های مختلف آسان‌تر کند.",
-"فصل جدید فرصتی برای بازگشت بازیکنان قدیمی و تجربه دوباره فعالیت‌های آنلاین بازی فراهم می‌کند.",
-"برای جزئیات دقیق مأموریت‌ها و تغییرات، یادداشت‌های رسمی به‌روزرسانی بازی مرجع اصلی هستند."
-]},
-{
-id:"psplus-december",title:"بازی‌های PlayStation Plus دسامبر معرفی شدند",date:"۲۵ نوامبر ۲۰۲۶",category:"پلی‌استیشن",views:690,
-image:"https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=1200&q=85",
-summary:"ترکیب بازی‌های ماه دسامبر شامل Tony Hawk 3+4، Dragon Ball Xenoverse 2 و Amnesia: The Bunker است.",
-body:[
-"فهرست بازی‌های ماه دسامبر سرویس PlayStation Plus اعلام شده است. در این مجموعه نام بازی‌هایی از سبک‌های مختلف دیده می‌شود.",
-"Tony Hawk's Pro Skater 3+4 برای طرفداران اسکیت و رقابت‌های سرعتی جذاب است. Dragon Ball Xenoverse 2 نیز تجربه‌ای مبارزه‌ای در دنیای Dragon Ball ارائه می‌دهد.",
-"در کنار این دو، Amnesia: The Bunker برای دوستداران بازی‌های ترسناک و بقا در نظر گرفته شده است.",
-"اعضای سرویس باید بازی‌ها را در بازه زمانی اعلام‌شده به کتابخانه خود اضافه کنند."
-]},
-{
-id:"minecraft-dungeons",title:"اولین DLC بازی Minecraft Dungeons II منتشر شد",date:"۱ دسامبر ۲۰۲۶",category:"اکشن | ماجراجویی",views:650,
-image:"https://media.fullcleared.com/2026/06/07182855/minecraft-dungeons-ii-confirmed-for-september-29-release-1536x864.jpg",
-summary:"بسته The Humblers Awaken برای Minecraft Dungeons II در اول دسامبر منتشر شده است.",
-body:[
-"اولین بسته الحاقی Minecraft Dungeons II با نام The Humblers Awaken در تاریخ ۱ دسامبر ۲۰۲۶ منتشر شده است.",
-"این بسته محتوای تازه‌ای را برای بازیکنانی فراهم می‌کند که به مبارزه، کشف محیط‌ها و جمع‌آوری تجهیزات علاقه دارند.",
-"بسته‌های الحاقی در این مجموعه می‌توانند مسیرهای تازه‌ای برای تجربه بازی گروهی و پیشرفت شخصیت‌ها ایجاد کنند.",
-"بازیکنان برای آگاهی از جزئیات دقیق محتوا و پلتفرم‌های پشتیبانی‌شده می‌توانند اطلاعیه‌های رسمی بازی را بررسی کنند."
-]},
-{
-id:"rainbow-six",title:"Operation Vital Signal برای Rainbow Six Siege منتشر شد",date:"۱ دسامبر ۲۰۲۶",category:"آنلاین | شوتر",views:620,
-image:"https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=85",
-summary:"عملیات تازه Rainbow Six Siege با تغییرات تازه در بخش رقابتی و شخصیت Doc همراه شده است.",
-body:[
-"عملیات Vital Signal برای Rainbow Six Siege در اول دسامبر منتشر شده است.",
-"این به‌روزرسانی شامل بازطراحی شخصیت Doc و تغییراتی در فهرست‌های Ranked است. هدف این تغییرات، بهبود تجربه رقابتی و ایجاد تنوع در مسابقات است.",
-"بازیکنان قدیمی می‌توانند با بررسی تغییرات جدید، ترکیب تیم و استراتژی خود را دوباره تنظیم کنند.",
-"جزئیات دقیق تغییرات در یادداشت‌های رسمی فصل منتشر شده است."
-]},
-{
-id:"rayman",title:"Rayman Legends Retold در راه انتشار؛ بازگشت یک قهرمان قدیمی",date:"۳ دسامبر ۲۰۲۶",category:"ماجراجویی | پلتفرمر",views:590,
-image:"https://multiplayer.net-cdn.it/thumbs/images/2014/02/18/rl__preview_toad_story_jpg_0x0_q85_jpg_1400x0_q85.jpg",
-summary:"نسخه Rayman Legends Retold برای انتشار در ۳ دسامبر برنامه‌ریزی شده است.",
-body:[
-"مجموعه محبوب Rayman قرار است با نسخه Rayman Legends Retold دوباره مورد توجه قرار بگیرد.",
-"این بازی در فهرست عرضه‌های ابتدای دسامبر قرار گرفته و برای چند پلتفرم از جمله PC و کنسول‌های جدید برنامه‌ریزی شده است.",
-"Rayman به‌خاطر طراحی هنری رنگارنگ، مراحل خلاقانه و گیم‌پلی پلتفرمر شناخته می‌شود.",
-"بازگشت این مجموعه می‌تواند برای طرفداران قدیمی و بازیکنان جدید جذاب باشد."
-]},
-{
-id:"nioh-3",title:"Nioh 3 در ژانویه ۲۰۲۷ به ایکس‌باکس می‌آید",date:"۲۴ نوامبر ۲۰۲۶",category:"اکشن | RPG",views:570,
-image:"https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1200&q=85",
-summary:"Nioh 3 قرار است در ۲۸ ژانویه ۲۰۲۷ نخستین حضور خود را روی ایکس‌باکس تجربه کند.",
-body:[
-"مجموعه Nioh قرار است در سال ۲۰۲۷ گسترش پیدا کند. طبق خبر منتشرشده، Nioh 3 در تاریخ ۲۸ ژانویه ۲۰۲۷ برای Xbox نیز عرضه خواهد شد.",
-"این خبر برای بازیکنانی که پیش‌تر به دلیل پلتفرم خود امکان تجربه نسخه‌های این مجموعه را نداشتند اهمیت دارد.",
-"Nioh به مبارزات دشوار، باس‌فایت‌های چالش‌برانگیز و فضای الهام‌گرفته از افسانه‌های ژاپنی شناخته می‌شود.",
-"اطلاعات نهایی درباره نسخه‌ها و زمان‌بندی عرضه را باید از اطلاعیه‌های سازنده دنبال کرد."
-]},
-{
-id:"mario-kart",title:"آپدیت 1.9.0 بازی Mario Kart World مسیرهای تازه‌ای اضافه کرد",date:"۲۴ نوامبر ۲۰۲۶",category:"مسابقه‌ای | نینتندو",views:540,
-image:"https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=85",
-summary:"به‌روزرسانی تازه Mario Kart World شامل مسیرهای بازطراحی‌شده و تغییراتی در Knockout Tour است.",
-body:[
-"نینتندو به‌روزرسانی 1.9.0 را برای Mario Kart World منتشر کرده است.",
-"این نسخه هشت مسیر بازترکیب‌شده و دو مسیر تازه برای حالت Knockout Tour را اضافه می‌کند.",
-"تغییرات جدید می‌توانند تنوع مسابقات را افزایش دهند و بازیکنان را به تجربه دوباره مسیرهای آشنا دعوت کنند.",
-"برای بازیکنان رقابتی، بررسی تغییرات مسیرها و انتخاب وسیله مناسب می‌تواند در نتیجه مسابقه تأثیر داشته باشد."
-]},
-{
-id:"steam-market",title:"Steam صفحه Community Market را بازطراحی کرد",date:"۲۶ نوامبر ۲۰۲۶",category:"کامپیوتر | استیم",views:510,
-image:"https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=85",
-summary:"Valve صفحه اصلی بازار کامیونیتی Steam را بازسازی کرده و قابلیت Watchlist را اضافه کرده است.",
-body:[
-"Valve تغییراتی در صفحه اصلی Steam Community Market ایجاد کرده است.",
-"طراحی تازه با هدف ساده‌تر شدن جستجو و مشاهده آیتم‌ها ارائه شده و قابلیت Watchlist نیز به کاربران کمک می‌کند موارد مورد علاقه خود را دنبال کنند.",
-"این بازار برای خریدوفروش آیتم‌های مجازی برخی بازی‌ها استفاده می‌شود و تغییرات رابط کاربری می‌تواند پیدا کردن موارد موردنظر را آسان‌تر کند.",
-"این به‌روزرسانی بخشی از تغییرات اخیر Valve در تجربه کاربری Steam است."
-]}
+const IMAGE = "assets/images/";
+
+const articles = [
+["gta6","GTA VI؛ همه چیز درباره ماجراجویی جدید راک‌استار","اکشن","news","gta6.webp","نگاهی به دنیای وایس سیتی، شخصیت‌ها، گیم‌پلی و ویژگی‌های نسخه جدید GTA.",980],
+["silksong","Hollow Knight Silksong؛ ماجراجویی در سرزمین جدید","ماجراجویی","guide","silksong.webp","بررسی دنیای بازی، شخصیت Hornet و ویژگی‌های سبک مترویدوانیا.",870],
+["warframe","Warframe؛ نگاهی به دنیای گسترده بازی","آنلاین","guide","warframe.webp","از فریم‌ها و سلاح‌ها تا مأموریت‌ها و سیستم پیشرفت در Warframe.",790],
+["arc-raiders","ARC Raiders؛ راهنمای شروع و زنده ماندن","آنلاین","guide","arc-raiders.webp","نکات مهم برای انتخاب تجهیزات، جمع‌آوری منابع و خروج موفق از مأموریت.",760],
+["division2","The Division 2؛ بررسی فصل‌ها و محتوای تازه","آنلاین","news","division2.webp","نگاهی به تغییرات، رویدادها و محتوای تازه بازی The Division 2.",710],
+["psplus","بازی‌های PlayStation Plus؛ راهنمای انتخاب","پلی‌استیشن","news","playstation.webp","معرفی سرویس پلی‌استیشن پلاس و نکاتی درباره بازی‌های ماهانه.",690],
+["minecraft","Minecraft؛ چرا هنوز یکی از محبوب‌ترین بازی‌هاست؟","ماجراجویی","guide","minecraft.webp","بررسی آزادی عمل، ساخت‌وساز، بقا و تجربه چندنفره در Minecraft.",650],
+["rainbow6","Rainbow Six Siege؛ راهنمای حرفه‌ای شدن","آنلاین","guide","rainbow6.webp","نکات مهم برای شناخت نقشه، انتخاب اپراتور و هماهنگی تیمی.",620],
+["rayman","Rayman Legends؛ بازگشت یک پلتفرمر دوست‌داشتنی","ماجراجویی","news","rayman.webp","مروری بر طراحی هنری، مراحل و ویژگی‌های مجموعه Rayman.",590],
+["nioh","Nioh؛ آشنایی با مبارزات دشوار و دنیای بازی","RPG","guide","nioh.webp","راهنمای آشنایی با مبارزات، تجهیزات و باس‌های چالش‌برانگیز.",570],
+["mariokart","Mario Kart؛ رقابت سرعتی و مسیرهای جذاب","مسابقه‌ای","news","mariokart.webp","نگاهی به مسیرها، آیتم‌ها و حالت‌های مختلف مسابقه.",540],
+["steam","Steam؛ قابلیت‌ها و امکانات مهم فروشگاه","کامپیوتر","news","steam.webp","آشنایی با کتابخانه، Workshop، Community و امکانات استیم.",510],
+["eldenring","Elden Ring؛ نکاتی که قبل از شروع باید بدانی","RPG","guide","eldenring.webp","راهنمای کلاس‌ها، مبارزه، اکتشاف و پیشرفت در جهان بازی.",500],
+["fortnite","Fortnite؛ راهنمای حالت‌های مختلف بازی","آنلاین","guide","fortnite.webp","آشنایی با Battle Royale، Creative و حالت‌های مختلف فورتنایت.",490],
+["cs2","Counter-Strike 2؛ تنظیمات پیشنهادی برای شروع","کامپیوتر","guide","cs2.webp","تنظیمات تصویر، حساسیت موس، صدا و تمرین در CS2.",480],
+["fc","EA Sports FC؛ راهنمای شروع در بخش Ultimate Team","ورزشی","guide","fc.webp","آشنایی با ساخت تیم، بازار بازیکنان و حالت‌های رقابتی FC.",470],
+["gtaonline","GTA Online؛ فعالیت‌هایی که نباید از دست بدهی","آنلاین","guide","gta6.webp","نگاهی به مأموریت‌ها، کسب درآمد درون بازی و فعالیت‌های گروهی.",460],
+["godofwar","God of War؛ داستان و مبارزات مجموعه","اکشن","guide","godofwar.webp","مروری بر شخصیت‌ها، داستان و سیستم مبارزه مجموعه God of War.",450],
+["spiderman","Marvel's Spider-Man؛ تجربه قهرمان بودن","اکشن","guide","spiderman.webp","بررسی گشت‌وگذار، مبارزات و مأموریت‌های مرد عنکبوتی.",440],
+["cyberpunk","Cyberpunk 2077؛ راهنمای ورود به Night City","RPG","guide","cyberpunk.webp","نکاتی درباره ساخت شخصیت، مأموریت‌ها و انتخاب‌های داستانی.",430],
+["resident","Resident Evil؛ بهترین نقطه شروع برای تازه‌کارها","ترسناک","guide","resident.webp","آشنایی با نسخه‌های مختلف و سبک‌های متفاوت مجموعه Resident Evil.",420],
+["forza","Forza Horizon؛ راهنمای مسابقه و تنظیم خودرو","مسابقه‌ای","guide","forza.webp","نکات انتخاب خودرو، تیونینگ و مسابقه در دنیای آزاد Forza.",410],
+["assassins","Assassin's Creed؛ سیر تحول مجموعه","اکشن","guide","assassins.webp","مروری بر نسخه‌های مهم و تغییرات گیم‌پلی مجموعه.",400],
+["pubg","PUBG؛ نکات مهم برای بقا در میدان نبرد","آنلاین","guide","pubg.webp","راهنمای فرود، لوت کردن، حرکت در منطقه امن و مبارزه.",390],
+["valorant","Valorant؛ آشنایی با نقش‌ها و ایجنت‌ها","آنلاین","guide","valorant.webp","راهنمای انتخاب ایجنت، استفاده از توانایی‌ها و همکاری تیمی.",380],
+["apex","Apex Legends؛ راهنمای انتخاب لجند","آنلاین","guide","apex.webp","شناخت نقش لجندها و انتخاب ترکیب مناسب برای تیم.",370],
+["overwatch","Overwatch؛ شناخت نقش‌های اصلی تیم","آنلاین","guide","overwatch.webp","تفاوت نقش‌های Tank، Damage و Support در بازی.",360],
+["diablo","Diablo؛ راهنمای ساخت شخصیت و تجهیزات","RPG","guide","diablo.webp","نکاتی درباره کلاس‌ها، مهارت‌ها و جمع‌آوری تجهیزات.",350],
+["baldurs","Baldur's Gate 3؛ انتخاب‌های مهم در ماجراجویی","RPG","guide","baldurs.webp","آشنایی با کلاس‌ها، همراهان و تصمیم‌های داستانی.",340],
+["reddead","Red Dead Redemption؛ دنیای غرب وحشی","اکشن","guide","reddead.webp","مروری بر داستان، اکتشاف و فعالیت‌های جهان‌باز.",330],
+["lastofus","The Last of Us؛ روایت و شخصیت‌ها","ماجراجویی","guide","lastofus.webp","نگاهی به داستان، طراحی مراحل و تجربه احساسی بازی.",320],
+["ghost","Ghost of Tsushima؛ راهنمای مبارزه و اکتشاف","اکشن","guide","ghost.webp","نکاتی درباره مبارزه با شمشیر، مخفی‌کاری و نقشه.",310],
+["horizon","Horizon؛ آشنایی با ماشین‌ها و دنیای بازی","اکشن","guide","horizon.webp","راهنمای مبارزه با ماشین‌ها و شناخت نقاط ضعف دشمنان.",300],
+["uncharted","Uncharted؛ ماجراجویی سینمایی","ماجراجویی","guide","uncharted.webp","مروری بر داستان، معماها و صحنه‌های اکشن مجموعه.",290],
+["tombraider","Tomb Raider؛ مسیر ماجراجویی لارا کرافت","ماجراجویی","guide","tombraider.webp","آشنایی با اکتشاف، معماها و مبارزات در مجموعه.",280],
+["fifa","بازی‌های فوتبالی؛ کدام تجربه مناسب توست؟","ورزشی","guide","fc.webp","مقایسه سبک‌های مختلف بازی‌های فوتبالی و حالت‌های آن‌ها.",270],
+["indie","بازی‌های مستقل؛ تجربه‌های متفاوت دنیای گیم","مستقل","guide","indie.webp","چرا بازی‌های مستقل با ایده‌های خلاقانه محبوب شده‌اند؟",260],
+["rpg","RPG چیست؟ راهنمای شناخت بازی‌های نقش‌آفرینی","RPG","guide","baldurs.webp","آشنایی با سیستم سطح، مهارت، انتخاب و پیشرفت شخصیت.",250],
+["horror","بهترین ویژگی‌های یک بازی ترسناک موفق","ترسناک","guide","resident.webp","بررسی صدا، نورپردازی، فضاسازی و طراحی دشمنان.",240],
+["pcbuild","برای بازی کردن روی PC چه قطعاتی مهم‌ترند؟","کامپیوتر","guide","pc.webp","آشنایی با نقش پردازنده، کارت گرافیک، رم و حافظه.",230],
+["fps","چطور FPS بازی‌ها را در کامپیوتر افزایش دهیم؟","کامپیوتر","guide","pc.webp","تنظیمات گرافیکی و راهکارهای ساده برای عملکرد بهتر.",220],
+["controller","راهنمای اتصال و تنظیم دسته بازی در ویندوز","کامپیوتر","guide","controller.webp","آشنایی با XInput، تنظیم دکمه‌ها و رفع مشکلات کنترلر.",210],
+["gamingmonitor","راهنمای انتخاب مانیتور گیمینگ","تجهیزات","guide","pc.webp","تفاوت نرخ نوسازی، زمان پاسخ‌گویی و رزولوشن.",200],
+["headset","هدست گیمینگ؛ چه ویژگی‌هایی اهمیت دارند؟","تجهیزات","guide","pc.webp","بررسی کیفیت صدا، میکروفون و راحتی در استفاده طولانی.",190],
+["cloudgaming","Cloud Gaming چیست و چطور کار می‌کند؟","فناوری","guide","steam.webp","آشنایی با اجرای بازی از طریق فضای ابری و اینترنت.",180],
+["gamingfuture","آینده صنعت بازی؛ هوش مصنوعی و فناوری‌های تازه","فناوری","guide","pc.webp","نگاهی به نقش فناوری‌های نو در ساخت و تجربه بازی‌ها.",170]
 ];
 
-const grid=document.getElementById("newsGrid");
-const popular=document.getElementById("popular");
+const categories=["همه",...new Set(articles.map(a=>a[2]))];
 
-function renderCards(list){
- grid.innerHTML=list.map(a=>`
- <article class="card">
- <img src="${a.image}" alt="${a.title}" loading="lazy">
- <div class="card-body">
- <span class="meta">${a.date} | ${a.category}</span>
- <h3>${a.title}</h3>
- <p>${a.summary}</p>
- <a class="read" href="#news/${a.id}">ادامه مطلب در GAMEZORIX ←</a>
- </div></article>`).join("");
+const fullArticles=articles.map((a,i)=>({
+ id:a[0],title:a[1],category:a[2],type:a[3],
+ image:a[4],summary:a[5],views:a[6],
+ date:i<12?"دسامبر ۲۰۲۶":"مطالب تحریریه",
+ body:[
+  a[5],
+  "در این مطلب از GAMEZORIX تلاش کرده‌ایم مهم‌ترین نکات مربوط به این موضوع را به زبان ساده بررسی کنیم. شناخت ویژگی‌های اصلی بازی به بازیکنان کمک می‌کند تجربه بهتری داشته باشند.",
+  "برای انتخاب بهتر، به سبک بازی، پلتفرم مورد استفاده و سلیقه شخصی خودت توجه کن. هر بازی تجربه متفاوتی ارائه می‌دهد و ممکن است برای همه بازیکنان مناسب نباشد.",
+  "در کنار این موارد، بررسی تنظیمات و امکانات بازی می‌تواند به بهتر شدن تجربه کمک کند. اگر تازه‌کار هستی، بهتر است ابتدا بخش‌های آموزشی و مراحل ابتدایی را با دقت دنبال کنی.",
+  "در GAMEZORIX می‌توانی مطالب مرتبط را هم بخوانی و این مطلب را برای مراجعه بعدی ذخیره کنی."
+ ]
+}));
+
+const games=[
+ ["GTA VI","gta6.webp","gta6"],
+ ["Hollow Knight","silksong.webp","silksong"],
+ ["Warframe","warframe.webp","warframe"],
+ ["ARC Raiders","arc-raiders.webp","arc-raiders"],
+ ["Minecraft","minecraft.webp","minecraft"],
+ ["Rainbow Six Siege","rainbow6.webp","rainbow6"],
+ ["Cyberpunk 2077","cyberpunk.webp","cyberpunk"],
+ ["Elden Ring","eldenring.webp","eldenring"]
+];
+
+const $=id=>document.getElementById(id);
+const savedKey="gamezorix_saved_v4";
+const settingsKey="gamezorix_settings_v4";
+
+let saved=JSON.parse(localStorage.getItem(savedKey)||"[]");
+let settings=JSON.parse(localStorage.getItem(settingsKey)||"{}");
+let activeCategory="همه";
+let searchTerm="";
+let currentSort="new";
+let currentType="all";
+let currentPage=1;
+
+const defaults={
+ theme:"dark",accent:"#a855f7",font:"15",
+ columns:"2",density:"normal",images:"yes",
+ animation:"yes",pageSize:"9"
+};
+settings={...defaults,...settings};
+
+function toast(message){
+ $("toast").textContent=message;
+ $("toast").classList.add("show");
+ setTimeout(()=>$("toast").classList.remove("show"),1900);
 }
-renderCards(articles);
-popular.innerHTML=[...articles].sort((a,b)=>b.views-a.views).slice(0,5).map(a=>
-`<a class="side-link" href="#news/${a.id}">${a.title}</a>`).join("");
+
+function imageHTML(src,alt,extra=""){
+ return `
+ <div class="${extra||"media"}">
+  <img src="${IMAGE+src}" alt="${alt}" loading="lazy"
+   onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+  <div class="fallback">
+   <div><strong>${alt}</strong><small>GAMEZORIX • GAMING</small></div>
+  </div>
+ </div>`;
+}
+
+function card(a){
+ return `
+ <article class="card">
+  ${settings.images==="no"?"":imageHTML(a.image,a.title)}
+  <div class="card-body">
+   <span class="meta">${a.date} | ${a.category} | ${a.type==="news"?"خبر":"راهنما و تحلیل"}</span>
+   <h3>${a.title}</h3>
+   <p>${a.summary}</p>
+   <div class="card-actions">
+    <a class="read" href="#news/${a.id}">ادامه مطلب ←</a>
+    <button class="save ${saved.includes(a.id)?"active":""}" onclick="toggleSave('${a.id}')">
+     ${saved.includes(a.id)?"★ ذخیره شد":"☆ ذخیره"}
+    </button>
+   </div>
+  </div>
+ </article>`;
+}
+
+function filteredArticles(){
+ let list=fullArticles.filter(a=>
+  (activeCategory==="همه"||a.category===activeCategory)&&
+  (currentType==="all"||a.type===currentType)&&
+  (a.title+" "+a.summary+" "+a.category).toLowerCase().includes(searchTerm)
+ );
+
+ if(currentSort==="popular")list.sort((a,b)=>b.views-a.views);
+ if(currentSort==="old")list.reverse();
+ if(currentSort==="az")list.sort((a,b)=>a.title.localeCompare(b.title,"fa"));
+ return list;
+}
+
+function render(){
+ const list=filteredArticles();
+ const size=Number(settings.pageSize);
+ const pages=Math.max(1,Math.ceil(list.length/size));
+
+ if(currentPage>pages)currentPage=pages;
+
+ const start=(currentPage-1)*size;
+ const visible=list.slice(start,start+size);
+
+ $("newsGrid").innerHTML=visible.length?
+  visible.map(card).join(""):'<div class="empty">مطلبی پیدا نشد.</div>';
+
+ $("resultCount").textContent=list.length+" مطلب";
+ $("countLabel").textContent=list.length+" نتیجه";
+
+ $("savedGrid").innerHTML=saved.length?
+  fullArticles.filter(a=>saved.includes(a.id)).map(card).join("") :
+  '<div class="empty">هنوز مطلبی ذخیره نکرده‌ای.</div>';
+
+ $("pagination").innerHTML=Array.from({length:pages},(_,i)=>
+  `<button class="page-btn ${currentPage===i+1?"active":""}" onclick="goPage(${i+1})">${i+1}</button>`
+ ).join("");
+}
+
+function goPage(page){
+ currentPage=page;
+ render();
+ $("news").scrollIntoView({behavior:"smooth"});
+}
+
+function toggleSave(id){
+ saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];
+ localStorage.setItem(savedKey,JSON.stringify(saved));
+ render();
+ toast(saved.includes(id)?"به ذخیره‌شده‌ها اضافه شد":"از ذخیره‌شده‌ها حذف شد");
+}
+
+function buildCategories(){
+ $("categoryList").innerHTML=categories.map(c=>
+  `<button class="chip ${activeCategory===c?"active":""}" onclick="chooseCategory('${c}')">${c}</button>`
+ ).join("");
+}
+
+function chooseCategory(category){
+ activeCategory=category;
+ currentPage=1;
+ buildCategories();
+ render();
+ $("news").scrollIntoView({behavior:"smooth"});
+}
 
 function showArticle(id){
- const a=articles.find(x=>x.id===id);
- if(!a){location.hash="home";return}
- document.getElementById("homePage").classList.add("hidden");
- document.getElementById("articlePage").classList.remove("hidden");
- document.getElementById("articleContent").innerHTML=`
- <img class="article-cover" src="${a.image}" alt="${a.title}">
- <article class="article-body">
- <div class="article-info">${a.date}　|　${a.category}　|　تحریریه GAMEZORIX</div>
- <h1>${a.title}</h1>
- <p style="color:#c4b5fd;font-weight:600">${a.summary}</p>
- ${a.body.map((p,i)=>i===1?`<h2>جزئیات خبر</h2><p>${p}</p>`:`<p>${p}</p>`).join("")}
- <h2>جمع‌بندی GAMEZORIX</h2>
- <p>این خبر یکی از اتفاقات قابل توجه دنیای بازی در روزهای اخیر است. برای دنبال کردن اخبار بعدی و به‌روزرسانی‌های این بازی، بخش اخبار GAMEZORIX را دنبال کنید.</p>
- <a class="btn" href="#home">بازگشت به صفحه اصلی</a>
- </article>
- <section class="section"><div class="head"><h2>خبرهای مرتبط</h2></div>
- <div class="related">${articles.filter(x=>x.id!==a.id).slice(0,3).map(x=>`<a href="#news/${x.id}">${x.title} ←</a>`).join("")}</div></section>`;
+ const a=fullArticles.find(x=>x.id===id);
+ if(!a){location.hash="home";return;}
+
+ $("homePage").classList.add("hidden");
+ $("articlePage").classList.remove("hidden");
+
+ const related=fullArticles
+  .filter(x=>x.id!==id&&x.category===a.category)
+  .slice(0,3);
+
+ $("articleContent").innerHTML=`
+  ${settings.images==="no"?"":imageHTML(a.image,a.title,"article-cover")}
+  <article class="article-body">
+   <div class="article-info">${a.date} | ${a.category} | GAMEZORIX</div>
+   <h1>${a.title}</h1>
+   <p style="color:var(--accent);font-weight:700">${a.summary}</p>
+   ${a.body.map((p,i)=>(i===1?"<h2>جزئیات بیشتر</h2>":"")+`<p>${p}</p>`).join("")}
+   <h2>جمع‌بندی</h2>
+   <p>برای دنبال کردن مطالب بیشتر، بخش اخبار GAMEZORIX را دنبال کن.</p>
+   <button class="save ${saved.includes(id)?"active":""}" onclick="toggleSave('${id}')">
+    ${saved.includes(id)?"★ ذخیره شده":"☆ ذخیره مطلب"}
+   </button>
+   <button class="soft-btn" onclick="shareArticle('${id}')">اشتراک‌گذاری</button>
+  </article>
+  <section class="section">
+   <div class="section-head"><h2>مطالب مرتبط</h2></div>
+   <div class="related">
+    ${related.map(x=>`<a href="#news/${x.id}">${x.title} ←</a>`).join("")}
+   </div>
+  </section>`;
+
  window.scrollTo(0,0);
+}
+
+function shareArticle(id){
+ const a=fullArticles.find(x=>x.id===id);
+ const url=location.href;
+ if(navigator.share){
+  navigator.share({title:a.title,url}).catch(()=>{});
+ }else if(navigator.clipboard){
+  navigator.clipboard.writeText(url).then(()=>toast("لینک کپی شد"));
+ }else{
+  toast("لینک را از نوار مرورگر کپی کن");
+ }
 }
 
 function route(){
  const hash=decodeURIComponent(location.hash);
  const match=hash.match(/^#news\/(.+)$/);
- if(match){showArticle(match[1])}
- else{
-  document.getElementById("homePage").classList.remove("hidden");
-  document.getElementById("articlePage").classList.add("hidden");
-  window.scrollTo(0,0);
+
+ if(match){
+  showArticle(match[1]);
+  return;
  }
+
+ $("articlePage").classList.add("hidden");
+ $("homePage").classList.remove("hidden");
+
+ if(hash==="#saved")$("saved").scrollIntoView();
+ else if(hash==="#games")$("games").scrollIntoView();
+ else if(hash==="#categories")$("categories").scrollIntoView();
+ else if(hash==="#news")$("news").scrollIntoView();
+ else window.scrollTo(0,0);
 }
+
+function applySettings(){
+ $("themeSelect").value=settings.theme;
+ $("accentSelect").value=settings.accent;
+ $("fontSelect").value=settings.font;
+ $("columnsSelect").value=settings.columns;
+ $("densitySelect").value=settings.density;
+ $("imagesSelect").value=settings.images;
+ $("animationSelect").value=settings.animation;
+ $("pageSizeSelect").value=settings.pageSize;
+
+ document.body.classList.toggle("light",settings.theme==="light");
+ document.body.classList.toggle("compact",settings.density==="compact");
+ document.body.classList.toggle("no-animation",settings.animation==="no");
+
+ document.body.style.fontSize=settings.font+"px";
+ document.documentElement.style.setProperty("--accent",settings.accent);
+
+ $("newsGrid").style.gridTemplateColumns=
+  `repeat(${settings.columns},minmax(0,1fr))`;
+
+ if(settings.columns==="3"&&innerWidth<950){
+  $("newsGrid").style.gridTemplateColumns="repeat(2,minmax(0,1fr))";
+ }
+ if(innerWidth<650)$("newsGrid").style.gridTemplateColumns="1fr";
+}
+
+function saveSettings(){
+ settings={
+  theme:$("themeSelect").value,
+  accent:$("accentSelect").value,
+  font:$("fontSelect").value,
+  columns:$("columnsSelect").value,
+  density:$("densitySelect").value,
+  images:$("imagesSelect").value,
+  animation:$("animationSelect").value,
+  pageSize:$("pageSizeSelect").value
+ };
+ localStorage.setItem(settingsKey,JSON.stringify(settings));
+ applySettings();
+ currentPage=1;
+ render();
+}
+
+function closeSettings(){
+ $("settingsPanel").classList.remove("open");
+ $("backdrop").classList.remove("show");
+}
+
+$("search").addEventListener("input",e=>{
+ searchTerm=e.target.value.trim().toLowerCase();
+ currentPage=1;
+ render();
+});
+
+$("sortSelect").addEventListener("change",e=>{
+ currentSort=e.target.value;
+ currentPage=1;
+ render();
+});
+
+$("typeSelect").addEventListener("change",e=>{
+ currentType=e.target.value;
+ currentPage=1;
+ render();
+});
+
+$("clearFilters").onclick=()=>{
+ activeCategory="همه";
+ searchTerm="";
+ currentSort="new";
+ currentType="all";
+ currentPage=1;
+ $("search").value="";
+ $("sortSelect").value="new";
+ $("typeSelect").value="all";
+ buildCategories();
+ render();
+};
+
+$("settingsToggle").onclick=()=>{
+ $("settingsPanel").classList.toggle("open");
+ $("backdrop").classList.toggle("show");
+};
+
+$("closeSettings").onclick=closeSettings;
+$("backdrop").onclick=closeSettings;
+
+[
+ "themeSelect","accentSelect","fontSelect","columnsSelect",
+ "densitySelect","imagesSelect","animationSelect","pageSizeSelect"
+].forEach(id=>$(id).addEventListener("change",saveSettings));
+
+$("resetSettings").onclick=()=>{
+ settings={...defaults};
+ localStorage.setItem(settingsKey,JSON.stringify(settings));
+ applySettings();
+ render();
+ toast("تنظیمات اولیه بازگردانی شد");
+};
+
+$("menuBtn").onclick=()=>$("navLinks").classList.toggle("show");
+
+$("popular").innerHTML=[...fullArticles]
+ .sort((a,b)=>b.views-a.views)
+ .slice(0,7)
+ .map(a=>`<a class="side-link" href="#news/${a.id}">${a.title}</a>`)
+ .join("");
+
+$("gamesGrid").innerHTML=games.map(g=>`
+ <a class="game" href="#news/${g[2]}">
+  <img src="${IMAGE+g[1]}" alt="${g[0]}" loading="lazy"
+   onerror="this.style.display='none'">
+  <strong>${g[0]}</strong>
+ </a>
+`).join("");
+
+$("tickerText").textContent=fullArticles.slice(0,5).map(a=>a.title).join(" • ");
+
+applySettings();
+buildCategories();
+render();
+
 window.addEventListener("hashchange",route);
+window.addEventListener("resize",applySettings);
 route();
 
-document.getElementById("search").addEventListener("input",e=>{
- const q=e.target.value.trim().toLowerCase();
- renderCards(articles.filter(a=>(a.title+" "+a.summary+" "+a.category).toLowerCase().includes(q)));
+window.addEventListener("scroll",()=>{
+ const max=document.documentElement.scrollHeight-innerHeight;
+ $("progress").style.width=(max>0?scrollY/max*100:0)+"%";
 });
 </script>
 </body>
 </html>
-
